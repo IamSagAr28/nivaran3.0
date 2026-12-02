@@ -5,6 +5,7 @@ import { useShopCart } from '../../contexts/ShopCartContext'
 import { useRouter } from '../../utils/Router'
 import { apiUrl, fetchProducts, fetchCategories } from '../../utils/shopApi'
 import { categoryToSlug, getCategoryUrl, slugToCategory } from '../../utils/categorySlug'
+import { getCategoryPageContent } from '../../utils/categoryContent'
 import { getCachedPageSeo } from '../../utils/usePageSeo'
 import { Share2 } from 'lucide-react'
 import ShareProductModal, { ShareProduct } from './ShareProductModal'
@@ -338,8 +339,8 @@ export default function ShopPage({ params }: ShopPageProps = {}) {
           <div className="hero-content">
             <div>
               <p className="hero-kicker">NIVARAN UPCYCLERS</p>
-              <h1 className="hero-title">{selectedCategory !== 'All' ? selectedCategory : 'Shop Products'}</h1>
-              <p className="hero-sub">{selectedCategory !== 'All' ? `Explore handcrafted eco-friendly ${selectedCategory.toLowerCase()}.` : 'Modern upcycled essentials, crafted by artisans.'}</p>
+              <h1 className="hero-title">{getCategoryPageContent(selectedCategory).h1}</h1>
+              <p className="hero-sub">{getCategoryPageContent(selectedCategory).intro}</p>
             </div>
             <div className="hero-pill">Free shipping above ₹999</div>
           </div>
@@ -642,7 +643,9 @@ export default function ShopPage({ params }: ShopPageProps = {}) {
         .hero-sub {
           font-size: 14px;
           color: #5f6368;
-          margin-top: 4px;
+          margin-top: 6px;
+          max-width: 720px;
+          line-height: 1.55;
         }
 
         .hero-pill {
